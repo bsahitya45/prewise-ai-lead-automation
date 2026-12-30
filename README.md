@@ -2,13 +2,15 @@
 
 An AI-powered lead qualification, scoring, and routing system built for a small technology services company. The system processes incoming enquiries, extracts business requirements using Google Gemini, evaluates lead quality, and recommends the appropriate next action.
 
+**GitHub Repository:** https://github.com/bsahitya45/prewise-ai-lead-automation
+
 ## 1. Project Overview
 
 Businesses receive enquiries from multiple channels, but manually reviewing, qualifying, and prioritising every lead can be time-consuming.
 
 Prewise automates this process through an agentic AI workflow that:
 
-- Accepts website and Instagram enquiries.
+- Accepts website and Instagram-style enquiries.
 - Extracts important lead information using Google Gemini.
 - Identifies missing information and clarification requirements.
 - Scores leads based on business intent and qualification signals.
@@ -20,18 +22,18 @@ Prewise automates this process through an agentic AI workflow that:
 
 ## 2. Technology Stack
 
-| Component            | Technology        |
-| -------------------- | ----------------- |
-| Programming language | Python 3.11       |
-| AI model integration | Google Gemini     |
-| API framework        | FastAPI           |
-| Database             | SQLite            |
-| ORM                  | SQLAlchemy        |
-| Data validation      | Pydantic          |
-| Data analysis        | Pandas            |
-| Evaluation           | Scikit-learn      |
-| Testing              | Pytest            |
-| API documentation    | Swagger / OpenAPI |
+| Component | Technology |
+|---|---|
+| Programming language | Python 3.11 |
+| AI model integration | Google Gemini |
+| API framework | FastAPI |
+| Database | SQLite |
+| ORM | SQLAlchemy |
+| Data validation | Pydantic |
+| Data analysis | Pandas |
+| Evaluation | Scikit-learn |
+| Testing | Pytest |
+| API documentation | Swagger / OpenAPI |
 
 ## 3. System Architecture
 
@@ -49,11 +51,11 @@ The application follows a modular workflow:
 
 Leads are classified using a rule-based scoring engine.
 
-| Classification |  Score |
-| -------------- | -----: |
-| Hot            | 70–100 |
-| Warm           |  40–69 |
-| Cold           |   0–39 |
+| Classification | Score |
+|---|---:|
+| Hot | 70–100 |
+| Warm | 40–69 |
+| Cold | 0–39 |
 
 Scoring considers:
 
@@ -121,8 +123,8 @@ Prewise-Lead-Automation/
 ### Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd Prewise-Lead-Automation
+git clone https://github.com/bsahitya45/prewise-ai-lead-automation.git
+cd prewise-ai-lead-automation
 ```
 
 ### Create and activate a virtual environment
@@ -162,13 +164,13 @@ The application will be available at:
 
 ## 7. API Endpoints
 
-| Method | Endpoint                          | Purpose                                   |
-| ------ | --------------------------------- | ----------------------------------------- |
-| POST   | `/api/leads`                      | Submit and process a lead                 |
-| GET    | `/api/leads/{lead_id}`            | Retrieve lead details                     |
-| GET    | `/api/leads/{lead_id}/activities` | Retrieve activity history                 |
-| POST   | `/api/leads/{lead_id}/follow-up`  | Record an eligible follow-up              |
-| POST   | `/api/leads/{lead_id}/status`     | Change lead status using transition rules |
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/leads` | Submit and process a lead |
+| GET | `/api/leads/{lead_id}` | Retrieve lead details |
+| GET | `/api/leads/{lead_id}/activities` | Retrieve activity history |
+| POST | `/api/leads/{lead_id}/follow-up` | Record an eligible follow-up |
+| POST | `/api/leads/{lead_id}/status` | Change lead status using transition rules |
 
 ## 8. Reliability and Safety
 
@@ -183,34 +185,40 @@ The implementation includes:
 - Activity logging for lead processing and routing decisions.
 - Separation of API, agent, database, and validation components.
 
-The follow-up endpoint currently records follow-up activity in the database. It does not send actual external emails or Instagram messages. Consultation booking and external channel integrations are routing recommendations rather than completed third-party integrations.
+### Integration Limitations
+
+The follow-up endpoint currently records follow-up activity in the database; it does not send actual external emails or Instagram messages.
+
+Similarly, Hot leads are routed towards consultation booking, but actual Teams or Google Meet scheduling is not integrated.
+
+The current idempotency implementation prevents repeated webhook submissions using the same idempotency key. Cross-channel identity matching using contact details has not been fully implemented or verified.
 
 ## 9. Evaluation
 
 The project includes synthetic lead evaluation and prompt comparison.
 
-### Prompt comparison
+### Prompt Comparison
 
-| Metric                        | Prompt V1 | Prompt V2 |
-| ----------------------------- | --------: | --------: |
-| Total leads                   |        30 |        30 |
-| Successful                    |        30 |        30 |
-| Failed                        |         0 |         0 |
-| Classification accuracy       |    93.33% |    93.33% |
-| Routing accuracy              |    93.33% |    93.33% |
-| Average extraction confidence |     0.472 |     0.510 |
+| Metric | Prompt V1 | Prompt V2 |
+|---|---:|---:|
+| Total leads | 30 | 30 |
+| Successful | 30 | 30 |
+| Failed | 0 | 0 |
+| Classification accuracy | 93.33% | 93.33% |
+| Routing accuracy | 93.33% | 93.33% |
+| Average extraction confidence | 0.472 | 0.510 |
 
 Prompt V2 was selected because it achieved the same classification and routing accuracy while producing a higher average extraction confidence.
 
 A subsequent scoring evaluation achieved 100% classification and routing accuracy on 30 synthetic leads. This is a result on the tested synthetic dataset and does not establish equivalent performance on real-world enquiries.
 
-### Run evaluation
+### Run Evaluation
 
 ```powershell
 python -m evaluation.run_evaluation
 ```
 
-### Run tests
+### Run Tests
 
 ```powershell
 python -m pytest -v
@@ -223,11 +231,24 @@ Current test-suite result:
 
 ## 10. Limitations and Future Improvements
 
+The current implementation is a functional prototype with the following limitations:
+
+1. **Live channel integrations:** Website and Instagram payloads are accepted through the API, but live platform integrations are not implemented.
+2. **External message delivery:** Follow-up actions are recorded in SQLite. Actual email and Instagram message delivery is not implemented.
+3. **Consultation booking:** Hot leads are routed towards consultation booking, but Teams or Google Meet scheduling is not integrated.
+4. **Cross-channel deduplication:** Idempotency-key-based duplicate prevention is implemented. Matching the same person across different channels using contact information has not been fully implemented or verified.
+5. **Failure management:** Gemini retries are implemented, but a complete persistent error queue and end-to-end recovery for CRM write and message-delivery failures are not implemented.
+6. **Evaluation coverage:** Field-level extraction accuracy, average processing latency, and API cost per lead have not been comprehensively measured.
+
+### Future Improvements
+
 - Integrate live website and Instagram enquiry connectors.
-- Integrate external email or messaging providers for follow-up delivery.
-- Connect a consultation booking service.
-- Evaluate performance on unseen and real-world enquiries.
-- Expand evaluation to measure extraction accuracy, latency, and operational cost.
+- Integrate external email or messaging providers.
+- Connect a Teams or Google Meet booking service.
+- Implement cross-channel identity matching.
+- Add persistent error queues and expanded failure recovery.
+- Measure extraction accuracy, latency, and cost per lead.
+- Evaluate performance on larger, unseen datasets.
 
 ## 11. Security Considerations
 
@@ -238,10 +259,18 @@ Current test-suite result:
 - Prevent follow-ups to opted-out leads.
 - Use synthetic data for demonstration and evaluation.
 
-## 12. Author and Project Purpose
+## 12. AI Coding Assistant Disclosure
+
+AI coding assistants were used during development to support code structuring, debugging, documentation preparation, and test-case development.
+
+The implementation, testing, and design decisions were reviewed and refined during development. The project is presented with the intention that its functionality, assumptions, and limitations can be explained during the technical walkthrough.
+
+## 13. Author and Project Purpose
 
 **Project:** Prewise – Agentic AI Lead Automation
 
+**GitHub:** https://github.com/bsahitya45/prewise-ai-lead-automation
+
 **Purpose:** To demonstrate how AI-driven information extraction, lead qualification, scoring, and workflow automation can support business lead management.
 
-**Status:** Core backend workflow and API implementation completed; external channel and messaging integrations remain future improvements.
+**Status:** Core backend workflow and API implementation completed; external channel, messaging, and consultation booking integrations remain future improvements.
