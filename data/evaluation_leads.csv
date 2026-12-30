@@ -1,0 +1,32 @@
+
+lead_id,source,message,expected_temperature,expected_route
+L001,WEBSITE,"We need an AI chatbot for our e-commerce website. Budget is 3 lakh. We want to start within 2 weeks. I am the business owner. Contact me at rahul@example.com.",HOT,BOOK_CONSULTATION
+L002,INSTAGRAM,"Looking for a machine learning solution for customer churn prediction. Budget is 2 lakh. Need delivery within one month. I am the decision maker.",HOT,BOOK_CONSULTATION
+L003,WEBSITE,"Our company needs a custom mobile application. Budget is 5 lakh. We want to begin immediately. Please contact our director at priya@example.com.",HOT,BOOK_CONSULTATION
+L004,INSTAGRAM,"Interested in building an AI-powered document processing system. Budget is 4 lakh. Timeline is 3 weeks. I manage technology decisions.",HOT,BOOK_CONSULTATION
+L005,WEBSITE,"We need cloud migration and DevOps automation for our business. Budget is 6 lakh. Project should start this month. I am the founder.",HOT,BOOK_CONSULTATION
+L006,INSTAGRAM,"Need a computer vision solution for product defect detection. Budget is 3.5 lakh. We want implementation within 30 days. I am responsible for this project.",HOT,BOOK_CONSULTATION
+L007,WEBSITE,"We are planning a RAG-based internal knowledge assistant. Budget is 2.5 lakh. Need a solution within 4 weeks. I am the CTO.",HOT,BOOK_CONSULTATION
+L008,INSTAGRAM,"Looking for an automation solution for our company. We have allocated 1.5 lakh and want to start next month. I can approve the project.",HOT,BOOK_CONSULTATION
+L009,WEBSITE,"Interested in website development for my startup. Budget around 80,000. We may start in two months. I am the owner.",WARM,SEND_FOLLOW_UP
+L010,INSTAGRAM,"Can you develop a basic chatbot for our business? We have a budget of 50,000. Planning to start in 2 months.",WARM,SEND_FOLLOW_UP
+L011,WEBSITE,"We need help with data analytics and dashboards. Budget is approximately 1 lakh. Timeline is flexible. Please share details.",WARM,SEND_FOLLOW_UP
+L012,INSTAGRAM,"Interested in cloud consulting services. We are still discussing internally and expect to decide next month.",WARM,SEND_FOLLOW_UP
+L013,WEBSITE,"Can you build an Android application? Our budget is 75,000. We need it in around 3 months.",WARM,SEND_FOLLOW_UP
+L014,INSTAGRAM,"We are exploring AI solutions for our small business. Please send information about your services.",WARM,SEND_FOLLOW_UP
+L015,WEBSITE,"Need a business website with payment integration. Budget is around 60,000. We are comparing vendors.",WARM,SEND_FOLLOW_UP
+L016,INSTAGRAM,"Interested in automating our customer support process. We have not finalised the budget yet, but hope to start in 2 months.",WARM,SEND_FOLLOW_UP
+L017,WEBSITE,"Just exploring what AI can do for small businesses. No project planned currently.",COLD,NURTURE
+L018,INSTAGRAM,"What services do you provide? I am only researching at the moment.",COLD,NURTURE
+L019,WEBSITE,"I am a student looking for information about machine learning projects.",COLD,NURTURE
+L020,INSTAGRAM,"Maybe we will need a website someday. Just checking your page.",COLD,NURTURE
+L021,WEBSITE,"We do not have a budget or timeline yet. Just collecting information about software development.",COLD,NURTURE
+L022,INSTAGRAM,"Can you explain what generative AI means? I am not looking for a service right now.",COLD,NURTURE
+L023,WEBSITE,"I want to learn Python and machine learning. Do you offer training?",COLD,NURTURE
+L024,INSTAGRAM,"Please share your company profile. We are not planning any project currently.",COLD,NURTURE
+L025,WEBSITE,"I need something for my business. Can you help?",WARM,SEND_FOLLOW_UP
+L026,INSTAGRAM,"We want an AI solution but I cannot share the project details yet.",WARM,SEND_FOLLOW_UP
+L027,WEBSITE,"Need software development urgently. Contact me.",WARM,SEND_FOLLOW_UP
+L028,INSTAGRAM,"I am interested in your services. What is the price?",WARM,SEND_FOLLOW_UP
+L029,WEBSITE,"Stop messaging me. Please unsubscribe my email from your contact list.",COLD,NO_ACTION
+L030,INSTAGRAM,"Do not contact me again. Remove my details from your list.",COLD,NO_ACTION
