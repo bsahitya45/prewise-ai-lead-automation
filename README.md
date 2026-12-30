@@ -7,7 +7,9 @@ An AI-powered lead qualification and automation system designed to help small te
 Small technology service companies receive customer enquiries through different channels, such as websites and Instagram. Manually reviewing these enquiries, identifying customer requirements, evaluating business potential, and deciding the next action can be time-consuming.
 
 **Prewise** addresses this challenge through an AI-assisted lead automation pipeline. It uses Google Gemini to extract relevant information from natural-language enquiries, evaluates leads using a structured scoring mechanism, and determines the appropriate routing action.
+## Project Objective
 
+The objective of Prewise is to develop an AI-assisted lead automation system that streamlines customer enquiry processing for small technology service companies. It aims to extract relevant customer information, evaluate potential business opportunities, classify leads based on their priority, and recommend appropriate next actions while maintaining reliability, data validation, and human oversight.
 ## Key Features
 
 - **Lead Ingestion:** Accepts simulated website and Instagram enquiries through REST APIs.
@@ -232,6 +234,6 @@ The project test suite previously completed with **48 passing tests**.
 
 GitHub: https://github.com/bsahitya45/prewise-ai-lead-automation
 
-## Project Objective
+## Conclusion
 
-Prewise demonstrates how AI-assisted information extraction, structured lead scoring, automated routing, database persistence, and human oversight can work together to improve the lead qualification process for small technology service companies.
+Prewise demonstrates how AI-powered information extraction, structured lead scoring, and intelligent routing can streamline the lead qualification process. By combining automation with validation, reliability safeguards, and human oversight, the system provides a structured approach to managing customer enquiries and prioritising potential business opportunities.
